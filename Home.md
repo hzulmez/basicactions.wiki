@@ -10,6 +10,19 @@ Basic actions consist of actions that should already work on most devices. Basic
 
 Basic Assistant Actions allows users to view basic action intent content and extra parameter. This intent is being sent to the Android system from Assistant while we give commands to the assistant with saying "Take a photo" , "Set an alarm" or some other basic actions mentioned in https://support.google.com/androidpartners_gms/answer/7664172?hl=en&ref_topic=7684806 
 
+## Launching Application
+
+To see intent content, application doesnt have to be launched. 
+
+- Close application
+- Open Assistant or say "Ok Google"
+- When assistant launched , say "Take a selfie"
+- Basicactions (complied apk) will start automatically 
+- 
+
+
+
+
 
 
 # **Support**

@@ -121,8 +121,5 @@ To see intent content, application doesnt have to be launched.
 
 
 
-
-
-
-
-# **Support**
+## Support
+hzulmez@google.com

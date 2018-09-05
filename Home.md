@@ -41,18 +41,73 @@ Note: The Google Assistant makes a distinction between the command "Show" and th
 
 For example, "Show my contacts" displays a list of contacts synced to a user's Google Account. "Open my contacts" tries to find an app named "Contacts" and launch that app.
 
+## Examples
 
-### Call
-User should be able to call someone by specifying a phone number or a contact name.
+### Take a picture
 
-Intent:	android.intent.action.CALL
-Category:	android.intent.category.DEFAULT
-Data:	scheme="tel"
-Received extra	Key: Url
-Value: tel:6502530000
+Users should be able to take a picture using either the front or back camera on their device. They should also be able to specify a delay, in seconds, before devices take the pictures.
 
-Example invocations	"Call 650-253-0000." "Call Larry Page."
-Example received extra	Key: Url Value: tel:650-253-0000
+Intent	android.media.action.STILL_IMAGE_CAMERA
+
+Category	android.intent.category.DEFAULT
+
+Data	-
+
+### _Received extra_	
+
+android.intent.extra.TIMER_DURATION_SECONDS (Int - default: 3)
+
+com.google.assistant.extra.TIMER_DURATION_SECONDS (Int - default: 3)
+
+com.google.assistant.extra.USE_FRONT_CAMERA (Bool - default: true)
+
+android.intent.extra.USE_FRONT_CAMERA (Bool - default: true)
+
+Example invocations	"Take a picture."
+
+"Take a picture in 3 seconds."
+
+"Take a selfie."
+
+"Take a selfie in 3 seconds."
+
+Example received extra	Take a picture
+
+N/A
+
+Take a picture in 3 seconds
+
+android.intent.extra.TIMER_DURATION_SECONDS returns 3
+
+com.google.assistant.extra.TIMER_DURATION_SECONDS returns 3
+
+Take a selfie
+
+com.google.assistant.extra.USE_FRONT_CAMERA returns true
+
+android.intent.extra.USE_FRONT_CAMERA returns true
+
+Take a selfie in 3 seconds
+
+android.intent.extra.TIMER_DURATION_SECONDS returns 3
+
+com.google.assistant.extra.TIMER_DURATION_SECONDS returns 3
+
+com.google.assistant.extra.USE_FRONT_CAMERA returns true
+
+android.intent.extra.USE_FRONT_CAMERA returns true
+
+
+### _AndroidManifest.xml:_
+ 
+  < intent-filter>
+
+  < action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+
+  < category android:name="android.intent.category.DEFAULT" />
+
+  < /intent-filter>
+
 
 
 ## Launching Application
